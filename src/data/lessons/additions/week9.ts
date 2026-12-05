@@ -49,7 +49,7 @@ export const ADD_WEEK9: Record<string, Block[]> = {
   'portugues-pratica-2': [
     list([
       '**Conectivos de adição:** *além disso*, *também*, *ademais*, *e* somam ideias. Diferem de consequência (*portanto*), oposição (*porém*) e explicação (*pois*).',
-      '**A palavra "se":** é **conjunção condicional** quando equivale a "caso" ("Melhor não tocar nele **se** está machucado"). Como pronome, pode ser reflexivo ("ele **se** feriu"), apassivador ("vendem-**se** casas") ou índice de indeterminação do sujeito.',
+      '**A palavra "se":** é **conjunção condicional** quando indica hipótese e equivale a "caso" ("**Se** chover, fico em casa", com verbo no subjuntivo ou futuro). É **conjunção causal** quando indica um fato já dado e equivale a "já que" ("Melhor não tocar nele **se** está machucado" = já que está machucado; foi esse o gabarito da UEMG 2024). Como pronome, pode ser reflexivo ("ele **se** feriu"), apassivador ("vendem-**se** casas") ou índice de indeterminação do sujeito.',
       '**Tipos de narrador:** em 1ª pessoa, **narrador-personagem**. Em 3ª pessoa, o **observador** apenas descreve o que vê; o **onisciente** conhece pensamentos e sentimentos ("Fabiano esqueceu a fome", "sentiu desejo de cantar"). Em trechos que descrevem ações e também o interior do personagem, há observador e onisciente.',
       '**Modernismo:** rompe com o academicismo e o tradicionalismo, defende a liberdade estética e a experimentação (vanguardas europeias). Na 2ª geração (1930–45), aparecem Murilo Mendes, Graciliano Ramos e outros.',
       '**Concordância:** *haver* (existir) e *fazer* (tempo decorrido) são impessoais e ficam no singular: "**Há** muitos anos", "**Faz** dois meses". Errado: "Haviam anos", "Fazem dois séculos".',

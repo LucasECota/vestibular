@@ -4,6 +4,7 @@ import { EXTRAS } from './extras'
 import { difficultyOf } from './officialDifficulty'
 import { PLAN } from './plan'
 import { exerciseById } from './questionBank'
+import { similarity, SIMILARITY_LIMIT } from './extras/v2/similarity'
 
 /**
  * A partir de 18/11 cada tarefa tem 12 questões: 5 fáceis, 5 médias e 2 difíceis.
@@ -56,6 +57,17 @@ describe('12 questões por tarefa: 5 fáceis, 5 médias e 2 difíceis', () => {
       if (/-pratica-\d+$/.test(slug)) continue // as de prática são balanceadas no nível da tarefa
       expect(list.filter((e) => e.difficulty === 'media'), slug).toHaveLength(5)
       expect(list.filter((e) => e.difficulty === 'dificil'), slug).toHaveLength(2)
+    }
+  })
+
+  it('a partir de 7/12, nenhuma tarefa repete questão (enunciados iguais ou quase iguais)', () => {
+    for (const t of PLAN.filter((t) => t.date >= '2026-12-07')) {
+      const ex = t.exerciseIds.map((id) => exerciseById(id)!)
+      for (let i = 0; i < ex.length; i++)
+        for (let j = i + 1; j < ex.length; j++) {
+          const s = similarity(ex[i].statement, ex[j].statement)
+          expect(s, `${t.id}: ${ex[i].id} e ${ex[j].id} parecem repetidas`).toBeLessThan(SIMILARITY_LIMIT)
+        }
     }
   })
 })

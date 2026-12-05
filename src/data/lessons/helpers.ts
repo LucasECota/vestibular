@@ -23,3 +23,15 @@ export const exd = (
   answer: 0 | 1 | 2 | 3,
   explanation: string,
 ): Exercise => ({ id: `les-${slug}-${n}`, subject, difficulty, statement, options, answer, explanation })
+
+/** Questão da versão 2 (mais exigente, a partir de 7/12). Id estável: les-<slug>-v2-<n>. */
+export const q2 = (
+  slug: string,
+  n: number,
+  subject: SubjectId,
+  difficulty: Difficulty,
+  statement: string,
+  options: [string, string, string, string],
+  answer: 0 | 1 | 2 | 3,
+  explanation: string,
+): Exercise => ({ id: `les-${slug}-v2-${n}`, subject, difficulty, statement, options, answer, explanation })

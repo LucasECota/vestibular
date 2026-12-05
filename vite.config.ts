@@ -13,5 +13,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    // cópias de trabalho de sessões paralelas do Claude Code não entram nos testes
+    exclude: ['**/node_modules/**', '**/dist/**', '.claude/**'],
   },
 })

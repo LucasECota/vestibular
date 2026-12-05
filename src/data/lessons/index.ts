@@ -2,6 +2,8 @@ import type { Exercise } from '../exercises'
 import type { Block, Lesson } from '../../domain/lesson'
 import { EXTRAS } from '../extras'
 import { ADDITIONS } from './additions'
+import { ADDITIONS_V2 } from './additions/v2'
+import { QUESTIONS_V2 } from '../extras/v2'
 import { LESSONS_PRACTICE } from './practiceSets'
 import { LESSONS_WEEK1 } from './week1'
 import { LESSONS_WEEK2 } from './week2'
@@ -32,8 +34,9 @@ function withAdditions(l: Lesson, extra: Block[]): Block[] {
 /** As aulas com as questões extras (médias e difíceis) acrescentadas depois das originais. */
 export const LESSONS: Lesson[] = BASE_LESSONS.map((l) => ({
   ...l,
-  blocks: withAdditions(l, ADDITIONS[l.slug] ?? []),
-  exercises: [...l.exercises, ...(EXTRAS[l.slug] ?? [])],
+  blocks: withAdditions(l, [...(ADDITIONS[l.slug] ?? []), ...(ADDITIONS_V2[l.slug] ?? [])]),
+  // a versão 2 (a partir de 7/12) substitui todas as questões da aula
+  exercises: QUESTIONS_V2[l.slug] ?? [...l.exercises, ...(EXTRAS[l.slug] ?? [])],
 }))
 
 export const lessonBySlug = (slug: string): Lesson | undefined => LESSONS.find((l) => l.slug === slug)

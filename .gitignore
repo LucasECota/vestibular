@@ -27,3 +27,6 @@ dist-ssr
 pdfs/
 data/raw/
 .env*
+
+# Sessões paralelas do Claude Code
+.claude/worktrees/

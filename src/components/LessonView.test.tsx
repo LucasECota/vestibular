@@ -31,7 +31,38 @@ describe('RichText', () => {
   })
 })
 
+describe('itálico', () => {
+  it('*texto* vira itálico, sem sobrar asterisco, e convive com o negrito', () => {
+    const { container } = render(<RichText text={'O livro é *hers*, e **não *her* book**.'} />)
+    expect([...container.querySelectorAll('em')].map((e) => e.textContent)).toEqual(['hers', 'her'])
+    expect(container.querySelector('strong')?.textContent).toBe('não her book')
+    expect(container.textContent).not.toContain('*')
+  })
+
+  it('frase em itálico pode ter uma palavra em negrito dentro', () => {
+    const { container } = render(<RichText text={"Veja: *I'm looking forward to **seeing** you.*"} />)
+    expect(container.querySelector('em strong')?.textContent).toBe('seeing')
+    expect(container.textContent).toBe("Veja: I'm looking forward to seeing you.")
+  })
+
+  it('asterisco solto, com espaço em volta, continua sendo texto', () => {
+    const { container } = render(<RichText text={'Em planilhas, 2 * 3 * 4 = 24.'} />)
+    expect(container.querySelector('em')).toBeNull()
+    expect(container.textContent).toBe('Em planilhas, 2 * 3 * 4 = 24.')
+  })
+})
+
 describe('todas as aulas', () => {
+  it('não mostram marcas de itálico ou negrito como asteriscos soltos', () => {
+    for (const lesson of LESSONS) {
+      const { container, unmount } = render(<LessonView blocks={lesson.blocks} />)
+      const clone = container.cloneNode(true) as HTMLElement
+      for (const k of clone.querySelectorAll('.katex')) k.remove()
+      expect(clone.textContent, `${lesson.slug}: asterisco visível`).not.toMatch(/\*(?![\s*])[^*]*[^\s*]\*|\*\*/)
+      unmount()
+    }
+  })
+
   it('renderizam sem sobras de LaTeX cru nem fórmulas quebradas', () => {
     for (const lesson of LESSONS) {
       const { container, unmount } = render(<LessonView blocks={lesson.blocks} />)

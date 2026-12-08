@@ -5,7 +5,7 @@ import 'katex/dist/katex.min.css'
  * Fórmula: `$` sem espaço logo depois de abrir e sem espaço logo antes de fechar.
  * Assim "R$ 200" (cifrão seguido de espaço) continua sendo texto comum.
  */
-const PART = /(\$(?!\s)[^$]*[^\s$]\$|\*\*[^*]+\*\*)/g
+const PART = /(\$(?!\s)[^$]*[^\s$]\$|\*\*(?:[^*]|\*(?!\*))+\*\*|\*(?![\s*])(?:\*\*[^*]+\*\*|[^*])+(?<!\s)\*(?!\*))/g
 
 export function Tex({ tex, display = false }: { tex: string; display?: boolean }) {
   const html = katex.renderToString(tex, { displayMode: display, throwOnError: false, output: 'html' })
@@ -17,7 +17,7 @@ export function Tex({ tex, display = false }: { tex: string; display?: boolean }
   )
 }
 
-/** Texto com **negrito** e fórmulas inline $...$. */
+/** Texto com **negrito**, *itálico* e fórmulas inline $...$. */
 export function RichText({ text }: { text: string }) {
   return (
     <>
@@ -29,6 +29,13 @@ export function RichText({ text }: { text: string }) {
             <strong key={i}>
               <RichText text={part.slice(2, -2)} />
             </strong>
+          )
+        }
+        if (part.length > 2 && part.startsWith('*') && part.endsWith('*') && !part.startsWith('**') && !/^\*\s|\s\*$/.test(part)) {
+          return (
+            <em key={i}>
+              <RichText text={part.slice(1, -1)} />
+            </em>
           )
         }
         return <span key={i}>{part}</span>

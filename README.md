@@ -4,8 +4,8 @@
 [![Deploy](https://github.com/LucasECota/vestibular/actions/workflows/deploy.yml/badge.svg)](https://github.com/LucasECota/vestibular/actions/workflows/deploy.yml)
 
 Plataforma de estudo gamificada, pensada primeiro para o celular, criada para uma estudante real que
-vai prestar Engenharia Ambiental na UEMG (campus João Monlevade). O site monta um plano de estudos de
-9 semanas, ensina o conteúdo, cobra com questões e mostra o desempenho para quem está acompanhando.
+vai prestar vestibular na UEMG. O site monta um plano de estudos de 9 semanas, ensina o conteúdo, 
+cobra com questões e mostra o desempenho para quem está acompanhando.
 
 **No ar:** https://lucasecota.github.io/vestibular/ (acesso com login)
 
